@@ -111,7 +111,7 @@ Si hubo un error `fork()` devuelve `-1`
 Luego, se checkea que el hijo haya sido creado correctamente. Si pasa esto, entonces tenemos dos procesos uno en el que `child` tiene un valor distinto de cero y otro en el que esa variable es cero. Si esa variable es cero, entonces lo identificamos como al proceso hijo y al entrar en el condicional se hace verdadera la condición `child == 0` por lo que se ejecuta la primer rama del `if`. Si el proceso es el padre entonces se ejecuta la segunda rama del `if`.
 
 ### Comportamiento del padre
-Veammos el código dentro del bloque del `else` que especifica lo que debe hacer el proceso padre que se ejecuta después de crear al hijo:
+Veammos el código dentro del bloque del `else` que especifica lo que debe hacer el proceso padre una vez creado el proceso hijo:
 ```c
 	} else { // Comportamiento del padre
 		signal(SIGINT, waitChild);
@@ -132,7 +132,7 @@ La primer función llamada es `signal` que es, como expliqué mas arriba, la fun
 		timespec resto;
 ```
 Las lineas que le siguen, son declaraciones de variables que despues se van a usar con distintos objetivos:
-* `emptySet` y `toBlock' son variables del tipo `sigset_t` que representan conjuntos de señales. Cuando se llama a la función `sigemptyset(sigset_t* set)` se inicializa estas variableas como conjuntos vacios y luego con `sigaddset(sigset_t* set, int signum)` le agregamos un elemento al conjunto pasado como parámetro. Para aclarar, tenemos que:
+* `emptySet` y `toBlock` son variables del tipo `sigset_t` que representan conjuntos de señales. Cuando se llama a la función `sigemptyset(sigset_t* set)` se inicializa estas variableas como conjuntos vacios y luego con `sigaddset(sigset_t* set, int signum)` le agregamos un elemento al conjunto pasado como parámetro. Para aclarar, tenemos que:
    * emptySet = {}
    * toBlock = {SIGCHLD}
    Estas variables son usadas más adelante por la función `sigprocmask`.
@@ -150,8 +150,9 @@ Las lineas que le siguen, son declaraciones de variables que despues se van a us
 		}
 	}
 ```
-Y por ùltimo un `while` que dura 5 ciclos. Paso por paso, se realizan las siguientes llamadas de funciones:
-* `sigprockmask(SIG_BLOCK, &toBlock, 0)` setea el conjunto de señales bloqueads
+Y por último un `while` que realiza 5 ciclos. Paso por paso, se realizan llamadas a las siguientes funciones:
+* `int sigprocmask(int how, const sigset_t *set, sigset_t *oldset)` esta función toma dos conjuntos de señales
+
 ### Archivo de resolución
 * [hai2.c](https://github.com/Gian150/talleres-so/blob/master/taller-ptrace/hai2.c).
 
