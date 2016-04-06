@@ -8,7 +8,7 @@ en C que presente el mismo comportamiento.
 ##Strace
 Para ver el comportamiento del ejecutable se usó el comando strace que muestra en pantalla las llamadas a funciones del sistema que realiza el proceso con los parámetros indicados (en este caso, probamos el comportamiento de `hai` cuando se le pasa `ls` como parámetro):
 ```shell
-strace -f ./hai ls
+$ strace -f ./hai ls
 ```
 La opción `-f` muestra el pid del proceso que hizo la syscall (cuando hay mas de un proceso que se originaron de la ejecución de `hai`).
 
@@ -219,7 +219,7 @@ Este es mucho mas simple y la mayoria de lo que hace tendría que haber quedado 
 
 ### Compilación
 ```shell
-g++ hai2.c -o hai2
+$ g++ hai2.c -o hai2
 ```
 
 ### Aclaraciones sobre páginas del man
