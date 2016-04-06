@@ -6,7 +6,7 @@ en C que presente el mismo comportamiento.
 
 # Resolución
 ##Strace
-Para ver el comportamiento del ejecutable se usó el comando strace que muestra en pantalla las llamadas a funciones del sistema que realiza el proceso con los parámetros indicados (en este caso, probamos el comportamiento de `hai` cuando se le pasa `ls` como parámetro:
+Para ver el comportamiento del ejecutable se usó el comando strace que muestra en pantalla las llamadas a funciones del sistema que realiza el proceso con los parámetros indicados (en este caso, probamos el comportamiento de `hai` cuando se le pasa `ls` como parámetro):
 ```shell
 strace -f ./hai ls
 ```
