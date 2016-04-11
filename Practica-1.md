@@ -15,7 +15,25 @@ Para implementar el modelo de procesos, el sistema operativo mantiene una tabla 
 ###System calls (syscalls)
 La forma más frecuente, para un proceso, de comunicarse con el SO son las sycalls. Los syscalls son rutinas escritas en lenguajes de bajo nivel que permiten hacer uso de los servicios habilitados por el sistema. Por lo general, para hacer un syscall, se pasa el número correspiendente a la syscall que se desea hacer al registro indicado por el sistema operativo (en Linux el registro `rax`). Después se ejecuta una interrupción del tipo **TRAP** que cambia de modo usuario a modo kernel y luego se ejecuta el handler correspondiente. Por último, se vuelve a modo usuario y, si es posible, se retorna el control al proceso con el PC aumentado en uno.
 
-Las syscalls se diferencian de las llamadas a funciones de libreria, en que ejecutan código provisto por el kernel en modo kernel cuando las otras se ejecutan con los privilegios del proceso que la llamó.
+Las syscalls se diferencian de las llamadas a funciones de libreria, en que ejecutan código provisto por el kernel en modo kernel cuando las otras se ejecutan con los privilegios del proceso que la llamó .
+
+Las syscalls pueden ser agrupadas en seis grandes categorias:
+* **De control de procesos**
+   
+   Crean, borran o modifican el estado y/o los atributos de un proceso.
+* **De administración de archivos**
+	
+   Crean, borran, abren, cierran, leen o modifican archivos.
+* **De administración de dispositivos**
+  
+   Permiten, a los procesos, usar los recursos del sistema (los recursos pueden ser pensados como dispositivos físicos o virtuales)
+* **De mantenimiento de información**
+
+   Permiten acceder a informacion del sistema (fecha, hora, nombre del SO, archivos y otros atributos)
+* **De Comunicaciones**
+	
+	Permiten que dos o mas procesos y/o dispositivos intercambien información (pasandose mensajes o a través de memoria compartida).
+
 ###Estados de un proceso
 * **New**
 
