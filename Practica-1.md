@@ -43,6 +43,7 @@ Las syscalls se diferencian de las llamadas a funciones de libreria, en que ejec
 En algunos sistemas, cuando un proceso crea otro proceso, el proceso padre y el proceso hijo son asociados de alguna forma. El proceso hijo puede, a su vez, crear mas procesos. En Linux, un proceso, todos sus hijos y cualquier proceso que desciendan de estos forman grupo de procesos.
 
 Cuando el sistema empieza (en Linux), se lanza un proceso `init` que lee en un archivo cuantas terminales debe haber y luego se "_forkea_" en un nuevo proceso por cada terminal. Estos procesos esperan a que algun usuario se loguee, si el login es exitoso, la terminal ejecuta una shell para aceptar comandos. Y estos comandos podrian generar más procesos. Así, todos los procesos del sistema pertenecen al mismo árbol con raíz `init`.
+
 ##Comunicación entre procesos
 ##Ejercicio 7
 ##Ejercicio 8
