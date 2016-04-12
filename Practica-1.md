@@ -55,7 +55,7 @@ Las syscalls pueden ser agrupadas en seis grandes categorias:
 
    El proceso no se puede ejecutar porque esta esperando algún evento externo a este ocurra. (Por ejemplo esperando una operacion de I/O).
 
-### Trancisiones entre estados
+### Transiciones entre estados
 ![State_Graph](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/state_graph.png)
 
 ### Jerarquía de procesos
