@@ -1,5 +1,5 @@
 #Procesos y API del Sistema Operativo (SO)
-##Estados y operaciones sobre procesos
+##Parte 1: Estados y operaciones sobre procesos
 En este modelo, todo software que puede ser ejecutado (incluso el mismo SO) es organizado en procesos. Los procesos son instancias de un programa en ejecución, incluyen program counter (PC), registros, variables, archivos abiertos por el proceso y cualquier dato necesario para que el SO pueda ejecutarlo.
 
 Cuando el CPU tiene un solo núcleo y se necesitan ejecutar varios procesos al mismo tiempo, se simula el multitasking haciendo correr de manera consecutiva cada proceso por un intervalo corto de tiempo. Esto es, dado un intervalo de tiempo (quantum), un proceso es ejecutaddo durante 1 quantum, luego se realiza un cambio de de contexto y se pasa al siguiente proceso.
@@ -35,22 +35,23 @@ Las syscalls pueden ser agrupadas en seis grandes categorias:
 	Permiten que dos o mas procesos y/o dispositivos intercambien información (pasandose mensajes o a través de memoria compartida).
 
 ###Estados de un proceso
-* **New**
+####New
 
    Cuando el proceso es recien creado. En Linux, la única syscall que permite crear un nuevo proceso es `fork`. Esta, crea un clon exacto del proceso que llamó a la syscall.
-* **Terminated**
+####Terminated
 
    Cuando el proceso termino de ejecutarse. Esto se puede deber a varios movitos:
    * Porque terminó lo que debía hacer.
    * Porque hubo algún error durante la ejecución.
    * Otro proceso lo obligó a terminar.
-* **Ready**
+
+####Ready
 
    Cuando el proceso esta listo para ser ejecutado pero no hay recursos disponibles para que esto ocurra.
-* **Running**
+####Running
 
    Cuando el proceso esta siendo ejecutado
-* **Waiting/Bloqued**
+####Waiting/Bloqued
 
    El proceso no se puede ejecutar porque esta esperando algún evento externo a este ocurra. (Por ejemplo esperando una operacion de I/O).
 
@@ -62,18 +63,36 @@ En algunos sistemas, cuando un proceso crea otro proceso, el proceso padre y el 
 
 Cuando el sistema empieza (en Linux), se lanza un proceso `init` que lee en un archivo cuantas terminales debe haber y luego se "_forkea_" en un nuevo proceso por cada terminal. Estos procesos esperan a que algun usuario se loguee, si el login es exitoso, la terminal ejecuta una shell para aceptar comandos. Y estos comandos podrian generar más procesos. Así, todos los procesos del sistema pertenecen al mismo árbol con raíz `init`.
 
-##Comunicación entre procesos
-##Ejercicio 7
-##Ejercicio 8
-##Ejercicio 9
-##Ejercicio 10
-##Ejercicio 11
-##Ejercicio 12
-##Ejercicio 13
-##Ejercicio 14
-##Ejercicio 14
-##Ejercicio 15
-##Ejercicio 16
+##Parte 2: Comunicación entre procesos
+Hay dos tipos de procesos: 
+* independientes
+* cooperativos
+
+Un proceso _independiente_ no afecta ni es afectado por otro proceso, uno _cooperativo_ puede afectar o ser afectado por otros procesos.
+
+Los procesos cooperativos requieren un mecanismo de comunicación de interprocesos (IPC) que les permita intercambiar información. Hay dos tipos fundamentales de modelos de IPC: **memoria compartida** y **transmición de mensajes**.
+
+###Memoria compartida
+Cuando se usa memoria compartida, es necesario establecer la región de memoría que debe ser compartida y para que procesos este área será habilitada. El tipo de información y donde esta información se guarda es definida por los procesos y no por el sistema operativo. Y, además, los mismos procesos son los que se encargan de asegurar que no están aescribiendo la misma dirección de memoria simultáneamente.
+
+###Transmición de mensajes
+La transmición de mensajes provee una forma de que dos o mas procesos se comuniquen entre ellos sin la necesidad de compartir memoria. Si dos sistemas _P_ y _Q_
+quieren comunicarse debe existir un link de comunicación tiene que existir entre ambos procesos. Este link puede ser logrado de distintas formas y con distintos métodos.
+
+####Comunicación directa o indirecta
+*  **Comunicación Directa Simétrica**: El proceso que quiere enviar el mensaje debe especificar al proceso destinatario y el proceso destinatario debe indicar cuál es el proceso que le debe mandar el mensaje
+*  **Comunicación Directa Asimétrica**: El proceso que quiere enviar el mensaje debe espicifar el destinatario pero el destinatario puede aceptar mensajes de cualquier proceso.
+* **Comunicación indirecta**
+  Los mensajes son enviados a un _mailbox_. Un _mailbox_ es un contenedor de mensajes al que ciertos procesos pueden enviar mensajes y del que ciertos procesos puede recibir mensajes. _(NG (Nota de Gian): Esto me parece cualquier cosa, es memoria compartida disfrazada de cartero. Lean el silberschatz Cap 3.4 y diganme lo que piensan)_
+
+####Sincronización
+Los intercambio de mensajes puede ser sincronizado (bloqueante) o asincronizado (no bloqueante). 
+* **Envio bloqueante**: El proceso que envia es bloqueado hasta que el mensaje halla sido recibido.
+* **Envio no bloqueante**: El proceso envia el mensaje y sigue con su ejecución.
+* **Recepción bloqueante**: El proceso se bloquea hasta que le llegue un mensaje.
+* **Recepción no bloqueante**: El proceso recibe un mensaje válido o no recibe nada pero sigue ejecutandose.
+	
+##Parte 3: Anexo Taller IPC (???)
 ##Ejercicio 17
 ##Ejercicio 18
 ##Ejercicio 19
