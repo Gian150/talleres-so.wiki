@@ -92,7 +92,11 @@ Los intercambio de mensajes puede ser sincronizado (bloqueante) o asincronizado 
 * **Recepción bloqueante**: El proceso se bloquea hasta que le llegue un mensaje.
 * **Recepción no bloqueante**: El proceso recibe un mensaje válido o no recibe nada pero sigue ejecutandose.
 	
-##Parte 3: Anexo Taller IPC (???)
-##Ejercicio 17
-##Ejercicio 18
-##Ejercicio 19
+##Parte 3: Anexo Taller IPC (Comunicación en sistemas de servidores-clientes)
+Un socket
+
+
+##Bibliografia usada para esta práctica
+* Tanenbaum. Capitulos 1.6 y 2.1
+* Silberschatz. Capitulos 2.3, 2.4, 3.1, 3.3, 3.4 y 3.6
+
