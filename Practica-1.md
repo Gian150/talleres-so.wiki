@@ -83,7 +83,7 @@ quieren comunicarse debe existir un link de comunicación tiene que existir entr
 *  **Comunicación Directa Simétrica**: El proceso que quiere enviar el mensaje debe especificar al proceso destinatario y el proceso destinatario debe indicar cuál es el proceso que le debe mandar el mensaje
 *  **Comunicación Directa Asimétrica**: El proceso que quiere enviar el mensaje debe espicifar el destinatario pero el destinatario puede aceptar mensajes de cualquier proceso.
 * **Comunicación indirecta**
-  Los mensajes son enviados a un _mailbox_. Un _mailbox_ es un contenedor de mensajes al que ciertos procesos pueden enviar mensajes y del que ciertos procesos puede recibir mensajes. _(NG (Nota de Gian): Esto me parece cualquier cosa, es memoria compartida disfrazada de cartero. Lean el silberschatz Cap 3.4 y diganme lo que piensan)_
+  Los mensajes son enviados a un _mailbox_. Un _mailbox_ es un contenedor de mensajes al que ciertos procesos pueden enviar mensajes y del que ciertos procesos puede recibir mensajes._
 
 ####Sincronización
 Los intercambio de mensajes puede ser sincronizado (bloqueante) o asincronizado (no bloqueante). 
@@ -93,10 +93,8 @@ Los intercambio de mensajes puede ser sincronizado (bloqueante) o asincronizado 
 * **Recepción no bloqueante**: El proceso recibe un mensaje válido o no recibe nada pero sigue ejecutandose.
 	
 ##Parte 3: Anexo Taller IPC (Comunicación en sistemas de servidores-clientes)
-Un socket
-
+(Ver [Taller IPC](https://github.com/Gian150/talleres-so/wiki/Taller-IPC))
 
 ##Bibliografia usada para esta práctica
 * Tanenbaum. Capitulos 1.6 y 2.1
 * Silberschatz. Capitulos 2.3, 2.4, 3.1, 3.3, 3.4 y 3.6
-
