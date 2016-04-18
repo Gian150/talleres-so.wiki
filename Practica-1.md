@@ -70,14 +70,20 @@ Hay dos tipos de procesos:
 
 Un proceso _independiente_ no afecta ni es afectado por otro proceso, uno _cooperativo_ puede afectar o ser afectado por otros procesos.
 
-Los procesos cooperativos requieren un mecanismo de comunicación de interprocesos (IPC) que les permita intercambiar información. Hay dos tipos fundamentales de modelos de IPC: **memoria compartida** y **transmición de mensajes**.
+Los procesos cooperativos requieren un mecanismo de comunicación de interprocesos (IPC) que les permita intercambiar información. Algunas razones para para permitir que procesos se comuniquen son:
+* Compartir informacion
+* Aumentar velocidad de computo de ciertas tareas que puedan ser divididas en subtareas que se puedan ejecutar en paralelo
+* Modularizar un proceso y separar sus funcionalidades
+Hay dos tipos fundamentales de modelos de IPC: **memoria compartida** y **transmición de mensajes**.
 
 ###Memoria compartida
-Cuando se usa memoria compartida, es necesario establecer la región de memoría que debe ser compartida y para que procesos este área será habilitada. El tipo de información y donde esta información se guarda es definida por los procesos y no por el sistema operativo. Y, además, los mismos procesos son los que se encargan de asegurar que no están aescribiendo la misma dirección de memoria simultáneamente.
+Cuando se usa memoria compartida, es necesario establecer la región de memoría que debe ser compartida y para que procesos este área será habilitada. El tipo de información y donde esta información se guarda es definida por los procesos y no por el sistema operativo. Y, además, los mismos procesos son los que se encargan de asegurar que no están escribiendo la misma dirección de memoria simultáneamente.
 
 ###Transmición de mensajes
 La transmición de mensajes provee una forma de que dos o mas procesos se comuniquen entre ellos sin la necesidad de compartir memoria. Si dos sistemas _P_ y _Q_
 quieren comunicarse debe existir un link de comunicación tiene que existir entre ambos procesos. Este link puede ser logrado de distintas formas y con distintos métodos.
+
+La transmición de mensajes es particularmente útil en sistemas distribuidos donde los procesos que necesitan comunicarse pueden estar siendo ejecutados en distintas computadoras conectadas a una red.
 
 ####Comunicación directa o indirecta
 *  **Comunicación Directa Simétrica**: El proceso que quiere enviar el mensaje debe especificar al proceso destinatario y el proceso destinatario debe indicar cuál es el proceso que le debe mandar el mensaje
