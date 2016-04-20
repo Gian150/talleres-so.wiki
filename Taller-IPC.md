@@ -1,2 +1,2 @@
-* Ejercicio 1
-* Ejercicio 2
+* Ejercicio 1 - Miniservidor Telnet
+* Ejercicio 2 - Mini Shell
