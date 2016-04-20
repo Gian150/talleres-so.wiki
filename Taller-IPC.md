@@ -1,1 +1,2 @@
-Acá va el taller
+* Ejercicio 1
+* Ejercicio 2
