@@ -71,5 +71,9 @@ Una vez recibido el mensaje, el servidor lo compara con el string `END_STRING` d
     return 0;
 }
 ```
-Una vez que el ciclo fue terminado, el server se encarga de cerrar el socket y termina.
+Una vez que el ciclo fue terminado, el server se encarga de cerrar el socket y termina.	
 
+##Enunciado
+
+* Ejercicio 1
+* Ejercicio 2
