@@ -9,4 +9,4 @@ Implementar el cliente de mini-telnet de forma tal que:
 * Envı́a mensajes hasta que alguno es “chau” y termina
 
 #Solución
-Como el enunciado es una mierda (como todo lo que tcatch, si, sin mayúsculas, se las merece) voy a presentar una solución en la que en cada ciclo, el proceso pide, por consola, un comando a ejecutar, el proceso envia al servidor el comando y luego pide por otro comando. Cuando el comando ingresado es "chau" el proceso lo envia al servidor y termina.
+Como el enunciado es una mierda (como todo lo que tcatch hace, si, sin mayúsculas y mal escrito, se lo merece) voy a presentar una solución en la que en cada ciclo, el proceso pide, por consola, un comando a ejecutar, el proceso envia al servidor el comando y luego pide por otro comando. Cuando el comando ingresado es "chau" el proceso lo envia al servidor y termina.
