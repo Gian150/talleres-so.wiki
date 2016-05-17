@@ -9,3 +9,8 @@ Welcome to the talleres-so wiki!
 * [Práctica 1](https://github.com/Gian150/talleres-so/wiki/Practica-1)
 * [Práctica 2](https://github.com/Gian150/talleres-so/wiki/Practica-2) COMPLETAR
 * [Práctica 3](https://github.com/Gian150/talleres-so/wiki/Practica-3) COMPLETAR
+* [Práctica 4](https://github.com/Gian150/talleres-so/wiki/Practica-4) COMPLETAR
+* [Práctica 5](https://github.com/Gian150/talleres-so/wiki/Practica-5) COMPLETAR
+* [Práctica 6](https://github.com/Gian150/talleres-so/wiki/Practica-6) COMPLETAR
+* [Práctica 7](https://github.com/Gian150/talleres-so/wiki/Practica-7) COMPLETAR
+* [Práctica 8](https://github.com/Gian150/talleres-so/wiki/Practica-8) COMPLETAR
