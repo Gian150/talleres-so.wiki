@@ -75,5 +75,5 @@ Una vez que el ciclo fue terminado, el server se encarga de cerrar el socket y t
 
 ##Enunciado
 
-* [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(IPC-Parte-1)) COMPLETAR
+* [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(IPC-Parte-1))
 * [Ejercicio 2](https://github.com/Gian150/talleres-so/wiki/Ejercicio-2-(IPC-Parte-1)) COMPLETAR
