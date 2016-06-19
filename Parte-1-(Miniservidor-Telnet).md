@@ -30,7 +30,7 @@ Las declaraciones de las variables por el momento no nos interesan demasiado, el
 ```
 La función `socket(int domain, int type, int protocol)` crea el extremo de comuncación del server y devuelve un descriptor. El primer parámetro, `domain`, indica el dominio de la comunicación (Si es local, por ipv4, ipv6, etc). `type` indica la forma en que deben ser recibidos y enviados los mensajes y el último parámetro es el protocolo que va a ser usado por el socket.
 
-En este caso creamos un socket que va a servir para la comunicación a través del protocolo de internet IPv4 (`AF_INET`) y los mensajes van a ser de tipo `SOCK_DGRAM` (datagram socket) lo que permite el envio de mensajes sin la necesidad de checkear que el extremo opuesto de la conexión este listo para recibirlo. Y, por último, se setea el protocolo en cero (se usa el protocolo por default que linux tiene asignado a este tipo de sockets (UDP)).
+En este caso creamos un socket que va a servir para la comunicación a través del protocolo de internet IPv4 (`AF_INET`) y los mensajes van a ser de tipo `SOCK_DGRAM` (datagram socket) lo que permite el envio de mensajes de longitud fija al extremo opuesto. Y, por último, se setea el protocolo en cero (se usa el protocolo por default que linux tiene asignado a este tipo de sockets (UDP)).
 
 ```cpp
 
