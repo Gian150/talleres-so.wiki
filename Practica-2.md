@@ -19,7 +19,7 @@ Se busca optimizar:
 
 ### Algóritmos de Scheduling
 #### Fist-Come, First-Served (FCFS) o First-In, Firt-Out (FIFO)
-Este es el algoritmo más simle de scheduling nonpreemptive. En este, los procesos son asignados a la CPU en el orden en que fueron cargados, hay una única cola de procesos listos. Cuando el primer proceso llega, este se comienza a ejecutar inmediatamente y corre hasta que termine o es bloqueado. A medida que van llegando otros procesos esto se van agregando al final de la cola a la espera de que el anterior proceso termine o se bloquee. Cuando el proceso bloqueado vuelve al estado ready, el mismo se encola al final de la cola.
+Este es el algoritmo más simple de scheduling nonpreemptive. En este, los procesos son asignados a la CPU en el orden en que fueron cargados, hay una única cola de procesos listos. Cuando el primer proceso llega, este se comienza a ejecutar inmediatamente y corre hasta que termine o es bloqueado. A medida que van llegando otros procesos estos se van agregando al final de la cola a la espera de que el anterior proceso termine o se bloquee. Cuando el proceso bloqueado vuelve al estado ready, el mismo se encola al final de la cola.
 
 La gran desventaja de este algoritmo es que el tiempo promedio de espera (waiting time) es muy alto.
 #### Shortest Job First (SJF)
