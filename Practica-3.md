@@ -1,24 +1,8 @@
-* Ejercicio 1
-* Ejercicio 2
-* Ejercicio 3
-* Ejercicio 4
-* Ejercicio 5
-* Ejercicio 6
-* Ejercicio 7
-* Ejercicio 8
-* Ejercicio 9
-* Ejercicio 10
-* Ejercicio 11
-* Ejercicio 12
-* Ejercicio 13
-* Ejercicio 14
-* Ejercicio 15
-* Ejercicio 16
-* Ejercicio 17
-* Ejercicio 18
-* Ejercicio 19
-* Ejercicio 20
-* Ejercicio 21
-* Ejercicio 22
-* Ejercicio 23
-* Ejercicio 24
+#Sincronización entre procesos
+Cuando uno o más procesos comparten una porción de memoria, se puede generar lo que se llama **race condition**. Esto se da cuando dos o mas procesos intentan modificar la misma porción de memoria simultaneamente y los datos resultantes dependen del orden en que se hayan ejecutado las instrucciones que modifican dicha memoria. Para evitar este problema se debe encontrar alguna forma de sincronizar los procesos.
+
+##Sección crítica
+Una de las formas encontradas para resolver el problema de  _race condition_ es el uso de secciones de código crítica, en estas, el proceso que esta relizando modificaciones en variables compartidas bloquea el acceso a otros procesos hasta que termine con su trabajo. La implementación de una sección crítica debe asegurar las siguientes condiciones:
+
+* **Mutual exclusion**: No hay dos procesos que puedan estar ejecutando su sección crítica al mismo tiempo
+* Si no hay ningun proceso ejecutando una sección crítica y un proceso pide permiso para ejecutar la suya, entonces se le debe garantizar el permiso.
