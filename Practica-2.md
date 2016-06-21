@@ -13,7 +13,7 @@ Se busca optimizar:
 * **Fairness** o Justicia: Todos los procesos tienen una cantidad justa de tiempo de uso del CPU.
 * **Balance** o Eficencia: Tratar que la CPU este ocupada todo el tiempo.
 * **Throughput** o Rendimiento: Número de procesos que son completados por unidad de tiempo.
-* **Turnarount Time** o Tiempo de ejecución: El intervalo que ocurre desde que un proceso es cargardo hasta que este finaliza.
+* **Turnaround Time** o Tiempo de ejecución: El intervalo que ocurre desde que un proceso es cargardo hasta que este finaliza.
 * **Waiting time** o Tiempo de espera: Suma de los períodos que un proceso gasta en la cola de espera.
 * **Response time** o Latencia: Tiempo requerido para que un proceso comienze a dar resultados (Se ponga en ejecución por primera vez)
 
