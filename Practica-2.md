@@ -15,10 +15,10 @@ Se busca optimizar:
 * **Throughput** o Rendimiento: Número de procesos que son completados por unidad de tiempo.
 * **Turnaround Time** o Tiempo de ejecución: El intervalo que ocurre desde que un proceso es cargardo hasta que este finaliza.
 * **Waiting time** o Tiempo de espera: Suma de los períodos que un proceso gasta en la cola de espera.
-* **Response time** o Latencia: Tiempo requerido para que un proceso comienze a dar resultados (Se ponga en ejecución por primera vez)
+* **Response time** o Latencia: Tiempo requerido para que un proceso comience a dar resultados (Se ponga en ejecución por primera vez)
 
 ### Algóritmos de Scheduling
-#### Fist-Come, First-Served (FCFS) o First-In, Firt-Out (FIFO)
+#### Fist-Come, First-Served (FCFS) o First-In, First-Out (FIFO)
 Este es el algoritmo más simple de scheduling nonpreemptive. En este, los procesos son asignados a la CPU en el orden en que fueron cargados, hay una única cola de procesos listos. Cuando el primer proceso llega, este se comienza a ejecutar inmediatamente y corre hasta que termine o es bloqueado. A medida que van llegando otros procesos estos se van agregando al final de la cola a la espera de que el anterior proceso termine o se bloquee. Cuando el proceso bloqueado vuelve al estado ready, el mismo se encola al final de la cola.
 
 La gran desventaja de este algoritmo es que el tiempo promedio de espera (waiting time) es muy alto.
