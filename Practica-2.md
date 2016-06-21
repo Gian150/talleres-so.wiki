@@ -3,9 +3,9 @@ El objetivo de la multi-programación es tener procesos ejecutandose constanteme
 
 La ejecución de procesos consiste en un ciclo de ejecución de CPU y espera de I/O. Los procesos alternan entre estos dos estados. El proceso comienza con una ráfaga de CPU (CPU-burst) que es seguida por una ráfaga de I/O (I/O-burst). Esta es seguida por una ráfaga de CPU que es seguida por una ráfaga de I/O, así. Eventualmente se llega a la última ráfaga de CPU que termina con un pedido al sistema para terminar la ejecución.
 
-##Política clásicas de scheduling
-Los algóritmos de scheduling pueden ser divididos en dos grandes categorias dependiendo como maneja las interrupciones del clock:
- * Un scheduler **NonPreemptive** elige ejecutar un proceso y lo deja correr hasta que es bloqueado o voluntariamente libera el cpu. No se toma ninguna decisión de scheudling durante la interrupción del clock, salvo que haya en espera un proceso de mas prioridad.
+##Políticas clásicas de scheduling
+Los algoritmos de scheduling pueden ser divididos en dos grandes categorias dependiendo como maneja las interrupciones del clock:
+ * Un scheduler **NonPreemptive** elige ejecutar un proceso y lo deja correr hasta que es bloqueado o voluntariamente libera el cpu. No se toma ninguna decisión de schedudling durante la interrupción del clock, salvo que haya en espera un proceso de más prioridad.
  * Un scheduler **Preemptive** deja correr un proceso por una cantidad fija de tiempo, si este no terminó al final del intervalo asignado, el proceso es suspendido y el scheduler elige otro proceso para ejecutar.
 
 ###Objetivos de los algoritmos de scheduling
