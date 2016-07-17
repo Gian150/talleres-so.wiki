@@ -31,6 +31,8 @@ No voy a mostrar el trace aca, es muy largo :grin:, pero creanme que lo que pasa
 15. El hijo muere.
 16. El padre deja de esperar y muere.
 
+***NOTA***: Los pasos 4,5,6 son acciones que se desencadenan de realizar el paso 3, esto significa que al momento de implementar el programa que simule dichos pasos no es necesario implementarlos. A pesar de esto, la solución aquí mostrada si los implementa.
+
 ##Código
 Veamos el código por partes:
 ###Variables globales
@@ -40,7 +42,7 @@ int status;
 bool tengoQueParar = false;
 pid_t child;
 ```
-`counter`, `status0`, `tengoQueParar` y `child` son 4 variables globales que pueden usar cualquier función. Estas variables no son compartidas al proceso hijo. Cuando el hijo se crea, se copian estas variables al nuevo proceso, cualquier modificación que hagamos en las variables del padre no se verá reflejada en las variables del hijo.
+`counter`, `status`, `tengoQueParar` y `child` son 4 variables globales que pueden usar cualquier función. Estas variables no son compartidas al proceso hijo. Cuando el hijo se crea, se copian estas variables al nuevo proceso, cualquier modificación que hagamos en las variables del padre no se verá reflejada en las variables del hijo.
 
 * `counter` va a ser usada para controlar la cantidad de veces que se hace el loop de los pasos 4 a 9.
 * `status` es un entero en el que se va a guardar el estado del proceso hijo cada vez que este se modifique.
