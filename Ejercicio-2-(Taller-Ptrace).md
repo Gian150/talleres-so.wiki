@@ -49,7 +49,7 @@ La estructura básica del main, es exactamente la misma que la explicada en el [
 	} else {
 
 ```
-El proceso hijo solo hace dos cosas primero, llama a `ptrace` con el request `PTRACE_TRACEME` que indica que esta dispuesto a que lo sigan a todos lados (hasta al baño si es necesario). Los demás parámetros no son tomados en cuenta cuando se usa este request. Después se llama a `execvp`, su funcionamiento esta explicado en el [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(Taller-Ptrace)#comportamiento-del-hijo)
+El proceso hijo solo hace dos cosas: Primero, llama a `ptrace` con el request `PTRACE_TRACEME` que indica que esta dispuesto a que lo sigan a todos lados (hasta al baño si es necesario). Los demás parámetros no son tomados en cuenta cuando se usa este request. Después se llama a `execvp`, su funcionamiento esta explicado en el [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(Taller-Ptrace)#comportamiento-del-hijo)
 
 ###Comportamiento del padre
 ```c
@@ -84,7 +84,7 @@ Entonces, para identificar la syscall solo nos hace falta leer el registro `eax`
 				int syscall_enter = ptrace(PTRACE_SYSCALL, child, 0, 0);
 			}	
 ```
-Si el `sys_no` no devuelve el número de la syscall `kill` (esta constante esta definida en alguna libreria) imprimimos "Se ha hecho justicia", antes de que se haya hecho justicia, y despues hacemos justicia usando la función `ptrace` con el request `PTRACE_KILL` que mata el proceso. En el man se aclara que esto está deprecado y directamente se puede usar `kill(SIGKILL, child)` en vez de esto.
+Si `sys_no` devuelve el número de la syscall `kill` (esta constante esta definida en alguna libreria) imprimimos "Se ha hecho justicia", antes de que se haya hecho justicia, y despues hacemos justicia usando la función `ptrace` con el request `PTRACE_KILL` que mata el proceso. En el man se aclara que usar esta función de esta manera está deprecado y que directamente se puede usar `kill(SIGKILL, child)`.
 Si el syscall no es un `kill` entonces damos el ok al proceso hijo para que continue su ejecución con la llamada a `ptrace` con la request `PTRACE_SYSCALL`
 
 ```c
