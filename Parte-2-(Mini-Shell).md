@@ -83,11 +83,11 @@ Comenzamos declarando e inicializando todos los pipes, creamos un pipe por cada 
 	}
 ```
 
-Se realiza un ```count``` iteraciónes en las que se crean los hijos y se especifica su comportamiento dependiendo que hijo sea el creado. Veamos por pasos lo que hace cada iteración:
+Se realizan ```count``` iteraciónes en las que se crean los hijos y se especifica su comportamiento dependiendo que hijo sea el creado. Veamos por pasos lo que hace cada iteración:
 * Se realiza una llamada a ```fork()``` para crear un hijo.
 * En ambos proceso se checkea cual es el proceso hijo, si es el padre, sigue su ejecución con el for, si es el hijo:
-      * Cierra todos los pipes salvo su pipe de lectura y el pipe de escritura del siguiente proceso.
-      * Si es el primer hijo, cierra su propio pipe de lectura y redirige su salidad standar al pipe de escritura del siguiente proceso
+      * Cierra todos los pipes salvo su pipe de lectura y el pipe de escritura del siguiente proceso con la funcion ```close(int fd)```.
+      * Si es el primer hijo, cierra su propio pipe de lectura y redirige su salidad standar al pipe de escritura del siguiente proceso con la función ```dup2(int newfd, int oldfd)```.
       * Si es el último hijo, su pipe de escritura ya está cerrado y solo redirige su canal de entrada hacia su pipe de lectura (esto hace que los parametros que tome, los tome leyendo de este pipe)
       * Si es cualquier otro hijo, se redirige el stdout al pipe del siguiente proceso y el stdin a su pipe de lectura
       * Cada hijo ejecuta el comando que le corresponde con ```execvp```, esperando a que el hijo anterior termine para leer su salida y usarlo como parámetro. Recordar que ```execvp``` no retorna nada, una vez  ejecutada la función el proceso termina automaticamente.
