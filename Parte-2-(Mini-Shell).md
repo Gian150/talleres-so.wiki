@@ -105,4 +105,4 @@ Se realizan ```count``` iteraciónes en las que se crean los hijos y se especifi
 	return 0;
 }
 ```
-Por último, el padre, sale del for y cierra todos los pipes (no necesita comunicarse con ninguno de sus hijos) y sale de la función.
+Por último, el padre, sale del for, cierra todos los pipes (no necesita comunicarse con ninguno de sus hijos) y sale de la función.
