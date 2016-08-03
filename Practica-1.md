@@ -3,7 +3,7 @@
 En este modelo, todo software que puede ser ejecutado (incluso el mismo SO) es organizado en procesos. Los procesos son instancias de un programa en ejecución, incluyen program counter (PC), registros, variables, archivos abiertos por el proceso y cualquier dato necesario para que el SO pueda ejecutarlo.
 
 Cuando el CPU tiene un solo núcleo y se necesitan ejecutar varios procesos al mismo tiempo, se simula el multitasking haciendo correr de manera consecutiva cada proceso por un intervalo corto de tiempo. Esto es, dado un intervalo de tiempo (quantum), un proceso es ejecutaddo durante 1 quantum, luego se realiza un cambio de de contexto y se pasa al siguiente proceso.
-###Pasos para el cambio de contexto (contex switch)
+###Pasos para el cambio de contexto (context switch)
    1. Se guarda el program counter (PC), registros, stack pointer (SP), recursos en uso y estado del proceso [etc] actual en la tabla de procesos.
    2. Se carga el program counter del vector de interrupciones que fue asigando al scheduler.
    3. Se carga los datos del scheduler (los mismo que en el primer paso).
