@@ -51,7 +51,7 @@ Las syscalls pueden ser agrupadas en seis grandes categorias:
 ####Running
 
    Cuando el proceso está siendo ejecutado
-####Waiting/Bloqued
+####Waiting/Blocked
 
    El proceso no se puede ejecutar porque esta esperando algún evento externo a éste ocurra. (Por ejemplo esperando una operación de I/O).
 
