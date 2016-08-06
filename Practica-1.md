@@ -63,6 +63,8 @@ En algunos sistemas, cuando un proceso crea otro proceso, el proceso padre y el 
 
 Cuando el sistema empieza (en Linux), se lanza un proceso `init` que lee en un archivo cuantas terminales debe haber y luego se "_forkea_" en un nuevo proceso por cada terminal. Estos procesos esperan a que algún usuario se loguee, si el login es exitoso, la terminal ejecuta una shell para aceptar comandos. Y estos comandos podrían generar más procesos. Así, todos los procesos del sistema pertenecen al mismo árbol con raíz `init`.
 
+Para ver como funciona el `fork` en linux, ver [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(Taller-Ptrace)) del taller de Ptrace.
+
 ##Parte 2: Comunicación entre procesos
 Hay dos tipos de procesos: 
 * independientes
