@@ -97,7 +97,7 @@ El primer condicional solo checkea que se haya pasado un parámetro al programa.
 	/* Fork en dos procesos */
 	child = fork();
 ```
-Se llama a la función `fork()` que crea un proceso nuevo (el proceso hijo), asigna a la variable `child` del padre el id del proceso creado y, a la variable `child` del nuevo proceso, un cero si el proceso es creado correctamente.
+Se llama a la función `fork()` que crea un proceso nuevo (el proceso hijo). Este nuevo proceso ejecuta el mismo código que el proceso padre a partir de este punto, es decir, que el comportamiendo del hijo depende de las líneas de código que se encuentran por debajo del `fork`. La forma de diferenciar ambos procesos que se asigna a la variable `child` del padre el id del proceso creado y, a la variable `child` del nuevo proceso, un cero si el proceso es creado correctamente.
 
 Si hubo un error `fork()` devuelve `-1`
 
