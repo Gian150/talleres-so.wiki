@@ -5,4 +5,5 @@ Cuando uno o más procesos comparten una porción de memoria, se puede generar l
 Una de las formas encontradas para resolver el problema de  _race condition_ es el uso de secciones de código crítica, en estas, el proceso que esta relizando modificaciones en variables compartidas bloquea el acceso a otros procesos hasta que termine con su trabajo. La implementación de una sección crítica debe asegurar las siguientes condiciones:
 
 * **Mutual exclusion**: No hay dos procesos que puedan estar ejecutando su sección crítica al mismo tiempo
-* Si no hay ningun proceso ejecutando una sección crítica y un proceso pide permiso para ejecutar la suya, entonces se le debe garantizar el permiso.
+* **Progreso**: Si no hay ningún proceso ejecutando una sección crítica y un proceso pide permiso para ejecutar la suya, entonces se le debe garantizar el permiso.
+* **
