@@ -23,7 +23,7 @@ Este es el algoritmo más simple de scheduling nonpreemptive. En este, los proce
 
 La gran desventaja de este algoritmo es que el tiempo promedio de espera (waiting time) es muy alto.
 #### Shortest Job First (SJF)
-Suponiendo que se conoce el tiempo de ejecución de un proceso, SJF da prioridad a los procesos con menor tiempo de ejecución. Este algoritmo es nonpreemptive. Dado un conjunto de procesos (estos procesos llegan al mismo tiempo) se logra conseguir el minimo tiempo promedio de espera. Sin embargo, este tipo de scheduler no es implementable a nivel personal computer ya que en no hay manera de saber durante cuanto tiempo van a ser ejecutados los distintos procesos.
+Suponiendo que se conoce el tiempo de ejecución de un proceso, SJF da prioridad a los procesos con menor tiempo de ejecución. Este algoritmo es nonpreemptive. Dado un conjunto de procesos (estos procesos llegan al mismo tiempo) se logra conseguir el minimo tiempo promedio de espera. Sin embargo, este tipo de scheduler no es implementable a nivel personal computer ya que no hay manera de saber durante cuanto tiempo van a ser ejecutados los distintos procesos.
 
 #### Shortest Remaining Time Next (SRTN)
 Es la versión preemptive del SFJ, elige el proceso que le quede menos tiempo de ejecución.
@@ -37,3 +37,51 @@ En este tipo de scheduler, a cada proceso se le asigna un valor de prioridad y a
 Por lo general, los procesos son agrupados en clases de prioridad y se usa la prioridad de ejecución entre las clases pero dentro de cada clase hay un round robin para que los procesos de dicha clase se ejecuten lo mas justamente posible.
 
 El algoritmo es el siguiente: Mientras allá procesos en la cola de prioridad mas alta, hacer round robin entre esos procesos. Cuando la cola quede vacia, hacer round robin con los procesos de la siguiente cola de prioridad hasta que esta quede vacía, luego hacer lo mismo con la tercer cola de prioridad y asi hasta haber recorrido todas las colas de prioridad.
+
+
+### Diagrama de Gantt
+
+Un diagrama de Gantt es un gráfico de barras cuyo objetivo es mostrar el estado de cada uno de los procesos existentes en un sistema durante un período de tiempo determinado.
+
+#### Básico
+
+![Diagrama de Gantt](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/gant_diagrams/p2_ejercicio7.png)
+
+![Diagrama de Gantt 2](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/gant_diagrams/p2_ejercicio7RR.png)
+
+Arriba se muestran los diagramas de gantt pedidos en el ejercicio 7 de la práctica 2 con un scheduler FCFS y un scheduler tipo Round Robin con quantum de 1 ciclo.
+
+En ambos,se puede ver que cuando comienza la línea temporal, el proceso 0 ya está listo para correr, por lo que se ocupa un ciclo de reloj para hacer un context switch hacia el mismo. Una vez realizado el context switch, el proceso es ejecutado hasta que termina, en el caso del FSFC, o se acaba su cuantum, en el caso del Round Robin.
+
+En el mismo momento 0, se cargan el resto de los procesos en el orden especificado en el ejercicio.
+Notar que cuando el proceso termina y se inicia otro, en el FSFC, o cuando a un proceso se le termina el quantum asignado, se debe tomar en cuenta el tiempo que tarda en realizarse el context switch entre proceso antes de empezar a marcar el intervalo de ejecución del mismo. El proceso desalojado, si terminó, pasa a _unloaded_, si no, pasa a _ready_.
+
+#### Bloqueos
+
+![Diagrama de Gantt bloqueo sin desalojo](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/gant_diagrams/bloqueo_sin_desalojo.png)
+
+En este nuevo diagrama, vemos, como representar el bloqueo de un proceso cuando se usa un algoritmo de scheduling que no reacciona a los bloqueos de los procesos. Cuando un proceso es bloqueado, el procesador permanece en un "busy waiting" hasta que el proceso deja de estarlo. Esto es representado superponiendo el estado _blocked_ con el estado _running_
+
+![Diagrama de Gantt bloqueo con desalojo](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/gant_diagrams/bloqueo_con_desalojo.png)
+
+Cuando el scheduler decide desalojar el proceso cuando es bloqueado, el mismo pasa de _running_ a _blocked_, se realiza un context switch y se pasa a ejecutar el siguiente proceso de la cola. Mientras tanto, el proceso desalojado permanece en estado _blocked_ hasta que está listo. En ese momento pasa a estado _ready_ y debe esperar a que sea de nuevo su turno para volver a ser ejecutado.
+
+#### 2 o más núcleos y la tarea Iddle
+
+![Diagrama de Gantt varios nucleos](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/gant_diagrams/varios_nucleos.png)
+
+##### 2 o más núcleos
+
+Hasta ahora, todos los ejemplos mostrados eran ejecuciones de procesos y algoritmos de scheduling en procesadores de un solo núcleo. Cuando se desea representar una ejecución de procesos y schedulers en más de un nucleo, se identifica el núcleo en el que esta siendo ejecutado cada proceso escribiendo el número correspondiente al núcleo al que pertenece en cada barra de _running_.
+
+
+
+Se muestra el diagrama de Gantt de un scheduler tipo Round Robin que permite, no solo un cambio de contexto, sino tambien un intercambio de procesos entre los núcleos (migración de procesos) de un procesador de 2 núcleos. Cuando un proceso se está ejecutando en el núcleo 0, se puede ver un 0 en la barra _running_, cuando se está ejecutando en el núcleo 1, se ve un 1.
+
+Cuando ocurre una migración de proceso, el [PCB](https://github.com/Gian150/talleres-so/wiki/Practica-1#el-process-control-block-pcb) debe ser copiado de un núcleo al otro y, luego, se debe realizar el context switch. En este caso, tanto el context switch como el costo de migración son de 1 tick de reloj, por lo que cuando se realiza la migración entre procesos, se tomará 1 tick para realizar la migración, 1 tick para el context switch y luego se comenzará a ejecutar el proceso.
+
+
+##### La tarea Iddle
+Muchas veces, a pesar de todos nuestros esfuerzos, el procesador (o alguno de sus núcleos) se quedá sin procesos que ejecutar. En estas ocasiones, se dice que el procesador está desocupado o en estado **iddle**.
+
+Este estado, es representado en el diagrama de Gantt como otro proceso que esta en estado _ready_ mientras el procesador está trabajando y en estado _running_ cuando el procesador está en iddle. En la última imágen se ve como al final de la ejecución, uno de los núcleos se quedó sin procesos que ejecutar y activa su estado iddle mientras el otro sigue trabajando con el único proceso activo que quedaba en la cola de ejecución.
