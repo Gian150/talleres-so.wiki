@@ -43,4 +43,10 @@ mutex.unlock();
 ```
 
 ### Semáforos
-Un semáforo es similar a un mutex, la diferencia
+Un semáforo es una estructura con una variable entera y una lista de procesos que es accedida a través de operaciones atómicas: `wait()` y `signal()`.
+
+Por lo general, se utilizan los semáforos cuando existen varias instancias de un mismo tipo de recurso, por lo que varios procesos podrían acceder al mismo simultaneamente. Para esto, se suele inicializar, el semáforo, con la cantidad de instancias disponibles. 
+
+Cuando un proceso llama a `wait()` y la variable es positiva, se le permite el acceso al recurso. En cambio, si la variable es negativa, el proceso se agrega a la lista de espera y se bloquea (pasa a estado _blocked_). El control es pasado al scheduler, que selecciona un nuevo proceso a ejecutar.
+
+El proceso bloqueado permanece en este estado hasta que uno de los procesos que haya estado usando el recurso llame a `signal()` indicando que libera dicho recurso. En este momento, el proceso pasa a estado _ready_ y, cuando el scheduler lo seleccione, se volverá a ejecutar.
