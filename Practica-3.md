@@ -49,4 +49,4 @@ Por lo general, se utilizan los semáforos cuando existen varias instancias de u
 
 Cuando un proceso llama a `wait()` y la variable es positiva, se le permite el acceso al recurso. En cambio, si la variable es cero o es negativa, el proceso se agrega a la lista de espera y se bloquea (pasa a estado _blocked_). El control es pasado al scheduler, que selecciona un nuevo proceso a ejecutar.
 
-El proceso bloqueado permanece en este estado hasta que uno de los procesos que haya estado usando el recurso llame a `signal()` indicando que libera dicho recurso. En este momento, el proceso en espera pasa a estado _ready_ y, cuando el scheduler lo seleccione, se volverá a ejecutar.
+El proceso bloqueado permanece en este estado hasta que uno de los procesos que haya estado usando el recurso llame a `signal()` indicando que libera dicho recurso. En este momento, el proceso que mas haya estado en espera pasa a estado _ready_ y, cuando el scheduler lo seleccione, se volverá a ejecutar.
