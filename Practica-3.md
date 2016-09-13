@@ -132,118 +132,127 @@ Las variables globales usadas son:
 
 ```c
 Vaca(){
+	// La vaca llega al feedlot y espera a que se abra la puerta.
+	Mutex yo = Mutex(0);			// La vaca crea un mutex
+	vaca_esperando_mutex.wait();	// Pide permiso para modificar la cola vacas_esperando
+	vacas_esperando.push(yo);		// Pushea su mutex.
+	vaca_esperando_mutex.signal();	// Avisa que terminó de usar la cola
+	yo.wait();						// Se suspende hasta que le digan que puede entrar en el feedlot   
 
-    // La vaca llega al feedlot y espera a que se abra la puerta.
-    Mutex yo = Mutex(0);          // La vaca crea un mutex
-    vaca_esperando_mutex.wait();  // Pide permiso para modificar la cola vacas_esperando
-    vacas_esperando.push(yo);     // Pushea su mutex.
-    vaca_esperando_mutex.signal(); // Avisa que terminó de usar la cola
-    yo.wait()                     // Se suspende hasta que le digan que puede entrar en el feedlot   
+	// La vaca traga saliva y entra al feedlot
+	tragarSaliva();
+	la_vaca_entro.signal();			// Aviso que la vaca terminó de entrar
 
-    // La vaca traga saliva y entra al feedlot
-    tragarSaliva();
-    la_vaca_entro.signal();   // Aviso que la vaca terminó de entrar
+	//Veo donde me toca ir y cuando llego aviso que estoy lista
+	int i = greenMile();
+	estoy_Lista.signal();
 
-    //Veo donde me toca ir y cuando llego aviso que estoy lista
-    int i = greenMile();
-    estoy_Lista.signal();
+	esta_definido.wait();
+	
+	while(true){
+		vacas_adentro[i].wait();   // Espero que sea mi turno para comer
+		hay_comida_mutex.wait();
+  		bool b = hay_comida;
+		hay_comida_mutex.signal(); 
 
-    esta_definido.wait();
-    
-    while(true){
-      vacas_adentro[i].wait();   // Espero que sea mi turno para comer
-      hay_comida_mutex.wait();
-      bool b = hay_comida;
-      hay_comida_mutex.signal(); 
+		if(b) {   // Si hay comido engordo e indico que estoy llena
+			engordar();
+			estoy_llena.signal();
+	  	} else {  // Si hay agua bebo y salgo del while, debo morir.
+			beber();
+			break; 
+		}
+	}
+	
+	ya_mori.signal();
 
-      if(b) {   // Si hay comido engordo e indico que estoy llena
-         engordar();
-         estoy_llena.signal();
-      } else {  // Si hay agua bebo y salgo del while, debo morir.
-         beber();
-         break; 
-      }
-    }
-    
-   ya_mori.signale();    
 }
 ```
 
 ####Proceso Feedlot
 ```c
 Feedlot(int capacidad){
-    int cant = 0;
-    abretePorfa();        // Una vez iniciado el feedlot, el mismo abre sus puertas
+	int cant = 0;
+	abretePorfa();	// Una vez iniciado el feedlot, el mismo abre sus puertas
 
-    // Ahora tenemos que setear capacidad vacas. Notar que bloqueo y desbloqueo el uso de la
-    // cola en cada iteración. Esto es porque es posible que mientras yo esté dejando entrar una vaca, haya otras que
-    // recién estén llegando.
-    
-    while(cant < capacidad){
-        cant++;                      // Aumento el contador de vacas
-        vacas_esperando_mutex.wait();         // Pido permiso para usar la cola
-        if(vacas_esperando.empty()) break;    // No hay más vacas a las que dejar entrar por lo que sigo con el plan
-        else {
-            vacas_esperando.push().signal()   // Despierto a la primer vaca de la cola.
-        }
-        vacas_esperado_mutex.signal();        // Aviso que dejé de usar la cola
-        la_vaca_entro.wait();                 // Espera a que la vaca entre para poder dejar entrar a otra vaca
-    }
-    entraron_todas.signal();                  // Le decimos al reloj que la variable cantidad_vacas ya está definida.
-    cantidad_vacas_mutex.wait();    
-    cantidad_vacas = cant;
-    cantidad_vacas_mutex.signal();            // Habilito la variable cantidad_vacas para ser usada.
-    vacas_adentro = cantidad_vacas*Mutex(0);       // Creo un array de cantidad_vacas mutexes inicializados en 0.
-    estoy_definido.signal(cantidad_vacas);    // Esto es equivalente a mandar cantidad_vacas señales a un semáforo.
+	// Ahora tenemos que setear capacidad vacas. Notar que bloqueo y desbloqueo el uso de la
+	// cola en cada iteración. Esto es porque es posible que mientras yo esté dejando entrar una vaca, haya otras que
+	// recién estén llegando.
+	
+	while(cant < capacidad){
+		cant++;								// Aumento el contador de vacas
+		vacas_esperando_mutex.wait();		// Pido permiso para usar la cola
+		if(vacas_esperando.empty()) break;	// No hay más vacas a las que dejar entrar por lo que sigo con el plan
+		else {
+			vacas_esperando.push().signal()	// Despierto a la primer vaca de la cola.
+		}
+		vacas_esperado_mutex.signal();		// Aviso que dejé de usar la cola
+		la_vaca_entro.wait();				// Espera a que la vaca entre para poder dejar entrar a otra vaca
+	}
+	entraron_todas.signal();				// Le decimos al reloj que la variable cantidad_vacas ya está definida.
+	cantidad_vacas_mutex.wait();    
+	cantidad_vacas = cant;
+	cantidad_vacas_mutex.signal();				// Habilito la variable cantidad_vacas para ser usada.
+	vacas_adentro = cantidad_vacas*Mutex(0);	// Creo un array de cantidad_vacas mutexes inicializados en 0.
+	estoy_definido.signal(cantidad_vacas);		// Esto es equivalente a mandar cantidad_vacas señales a un semáforo.
 
-    estan_todas_listas.wait();   // Espero que todas las vacas estén listas.
+	while(true){
+		estan_todas_listas.wait();
+		hay_comida_mutex.wait();
+		bool b = hay_comida;
+		hay_comida_mutex.signal();
 
-    while(true){
-        hay_comida_mutex.wait();
-        bool b = hay_comida;
-        hay_comida_mutex.signal();
+		if(b) {		// Si hay comida, las alimento de a una. Y luego indico que terminé de alimentarlas a todas.
+			for(int i = 0; i < cant; i++){
+				vacas_adentro[i].signal();
+				estoy_llena.wait();
+			}
+			termino_ronda.singal();
+		} else {
+			break;
+		}
+	}
 
-        if(b) {  // Si hay comida, las alimento de a una. Y luego indico que terminé de alimentarlas a todas.
-            for(int i = 0; i < cant; i++){
-                vacas_adentro[i].signal();
-                estoy_llena.wait();
-            }
-            termino_ronda.singal();
-        } else {
-            break;
-        }
-    }
-
-    // Si no hay comida, entonces salgo del break y espero a que todas mueran para llamar a la limpieza.
-    int vacas_muertas = 0;
-    while(vacas_muertas < cant){
-        ya_mori.wait();
-        vacas_muertas++;
-    }
-    limpieza();
+	// Si no hay comida, entonces salgo del break y espero a que todas mueran para llamar a la limpieza.
+	int vacas_muertas = 0;
+	while(vacas_muertas < cant){
+		ya_mori.wait();
+		vacas_muertas++;
+	}
+	
+	limpieza();
 }
 ```
 ####Proceso Reloj
 ```c
 Reloj(){
-    entratron_todas.wait();  // Espero a que todas las vacas entren para que cantidad_vacas esté bien definida.
+	entratron_todas.wait();	// Espero a que todas las vacas entren para que cantidad_vacas esté bien definida.
 
-    int counter = 0;
-    // Inicializo la variable limite usando el valor de cantidad_vacas
-    cantidad_vacas_mutex.wait();
-    int limite = cantidad_vacas;
-    cantidad_vacas_mutex.signal();
+	int counter = 0;
+	// Inicializo la variable limite usando el valor de cantidad_vacas
+	cantidad_vacas_mutex.wait();
+	int limite = cantidad_vacas;
+	cantidad_vacas_mutex.signal();
 
-    // Espero a que estén todas listas.
-    while(counter < limite){
-        estoy_lista.wait();
-        counter++;
-    }
+	// Espero a que estén todas listas.
+	while(counter < limite){
+		estoy_lista.wait();
+		counter++;
+	}
 
-    do{
-        //Las mando a comer
-        aComerrr();
-        estan_todas_listas.signal();
+	do{
+		//Las mando a comer
+		aComerrr();
+		estan_todas_listas.signal();
+		termino_ronda.wait();
 
-    }
+		hay_comida_mutex.wait();
+		hay_comida = soyDios();
+		bool b = hay_comida;
+		hay_comida_mutex.signal();
+	} while(hayComida)
+
+	tomateEsta();
+	estan_todas_listas.signal();
+}
 ```
