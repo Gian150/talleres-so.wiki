@@ -76,6 +76,8 @@ La idea es crear un proceso Vaca, un proceso Feedlot y un proceso Reloj de tal m
 
 Es común, en estos ejercicios, declarar varias variables globales a las que tendrán acceso todos los procesos en ejecución y además exagerar en la cantidad de mutexes y semáforos usados debido a la cantidad desmesurada de condiciones que ponen en las consignas.
 
+Estos ejercicios tienen varias soluciones, la clave es evitar cualquier tipo de busy waiting y tener mucho cuidado don el acceso a las variables globales. Además la solución que presento puede llegar a tener algunos errores, usenla solamente como guía sobre como escribir uno de estos ejercicios y como sincronizar los ejercicios.
+
 #### Variables globales
 Las variables globales son los mutexes, semáforos y contadores, variables booleanas, etc. necesarios para la correcta sincronización de los procesos. 
 
