@@ -66,7 +66,7 @@ En este nuevo diagrama, vemos, como representar el bloqueo de un proceso cuando 
 
 Cuando el scheduler decide desalojar el proceso cuando es bloqueado, el mismo pasa de _running_ a _blocked_, se realiza un context switch y se pasa a ejecutar el siguiente proceso de la cola. Mientras tanto, el proceso desalojado permanece en estado _blocked_ hasta que está listo. En ese momento pasa a estado _ready_ y debe esperar a que sea de nuevo su turno para volver a ser ejecutado.
 
-#### 2 o más núcleos y la tarea Iddle
+#### 2 o más núcleos y la tarea Idle
 
 ![Diagrama de Gantt varios nucleos](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/gant_diagrams/varios_nucleos.png)
 
@@ -81,7 +81,7 @@ Se muestra el diagrama de Gantt de un scheduler tipo Round Robin que permite, no
 Cuando ocurre una migración de proceso, el [PCB](https://github.com/Gian150/talleres-so/wiki/Practica-1#el-process-control-block-pcb) debe ser copiado de un núcleo al otro y, luego, se debe realizar el context switch. En este caso, tanto el context switch como el costo de migración son de 1 tick de reloj, por lo que cuando se realiza la migración entre procesos, se tomará 1 tick para realizar la migración, 1 tick para el context switch y luego se comenzará a ejecutar el proceso.
 
 
-##### La tarea Iddle
-Muchas veces, a pesar de todos nuestros esfuerzos, el procesador (o alguno de sus núcleos) se queda sin procesos que ejecutar. En estas ocasiones, se dice que el procesador está desocupado o en estado **iddle**.
+##### La tarea Idle
+Muchas veces, a pesar de todos nuestros esfuerzos, el procesador (o alguno de sus núcleos) se queda sin procesos que ejecutar. En estas ocasiones, se dice que el procesador está desocupado o en estado **idle**.
 
-Este estado, es representado en el diagrama de Gantt como otro proceso que permanece en estado _ready_ mientras el procesador está trabajando y en estado _running_ cuando el procesador está en iddle. En la última imagen se ve como al final de la ejecución, uno de los núcleos se quedó sin procesos que ejecutar y activa su estado iddle mientras el otro sigue trabajando con el único proceso activo que quedaba en la cola de ejecución.
+Este estado, es representado en el diagrama de Gantt como otro proceso que permanece en estado _ready_ mientras el procesador está trabajando y en estado _running_ cuando el procesador está en idle. En la última imagen se ve como al final de la ejecución, uno de los núcleos se quedó sin procesos que ejecutar y activa su estado idle mientras el otro sigue trabajando con el único proceso activo que quedaba en la cola de ejecución.
