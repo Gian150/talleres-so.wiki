@@ -1,6 +1,7 @@
 #Administración de memoria
 
 ##Repaso de Orga II
+**NOTA**: Esta sección contiene breves descripciones sobre conceptos ya vistos y bien definidos en la materia Organización del Computador II. Las descripciones presentadas son solamente ayudas a la memoria no los conceptos bien explicados.
 
 * **Memoria física**:
 
@@ -21,7 +22,11 @@
 	> En el dibujo se muestra como Intel transforma una dirección lineal (o virtual) a una física. Primero busca la tabla de páginas en el directorio de páginas, después busca la entrada correspondiente a la página pedida en la tabla encontrada. En esta entrada se encuentra la dirección física de la page frame asociado a dicha página y si dicho page frame esta cargado o no en memoria. Por último se accede al page frame y se suma el offset a la dirección del mismo para acceder al dato/instrucción pedido.
 
 * **Segmentación**:
+
 	![Segmentación](https://github.com/Gian150/talleres-so/blob/master/wiki_documents/segmentacion.png)
 	> Además de la paginación, Intel, usa la segmentación de memoria para indicar el tipo de datos que contiene un segmento de memoria y cuales son las operaciones que se pueden realizar sobre dichas posiciones. Para acceder a un segmento se usan direcciones lógicas que estan compuestas por un selector y un offset, indicando el segmento y la posición del segmento a la que se desea acceder, respectivamente.
 
 	> Se ve que una dirección lógica debe ser convertida a una dirección lineal (virtual) y luego a una dirección física para poder acceder al dato pedido.
+
+## Paginación
+### Algoritmos de remoción
