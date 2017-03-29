@@ -1,4 +1,5 @@
-#Sincronización entre procesos
+# Sincronización entre procesos
+
 Cuando uno o más procesos comparten una porción de memoria, se puede generar lo que se llama **race condition**. Esto se da cuando dos o más procesos intentan modificar la misma porción de memoria simultáneamente y los datos resultantes terminan siendo corruptos o dependendiendo como hayan sido ejecutadas las instrucciones que modifican dicha memoria. Para evitar este problema se debe encontrar alguna forma de sincronizar los procesos.
 
 ##Sección crítica
