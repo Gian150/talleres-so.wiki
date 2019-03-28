@@ -1,5 +1,5 @@
-#Procesos y API del Sistema Operativo (SO)
-##Parte 1: Estados y operaciones sobre procesos
+# Procesos y API del Sistema Operativo (SO)
+## Parte 1: Estados y operaciones sobre procesos
 En este modelo, todo software que puede ser ejecutado (incluso el mismo SO) es organizado en procesos. Los procesos son instancias de un programa en ejecución, incluyen program counter (PC), registros, variables, archivos abiertos por el proceso y cualquier dato necesario para que el SO pueda ejecutarlo.
 
 Cuando el CPU tiene un solo núcleo y se necesitan ejecutar varios procesos al mismo tiempo, se simula el multitasking haciendo correr de manera consecutiva cada proceso por un intervalo corto de tiempo. Esto es, dado un intervalo de tiempo (quantum), un proceso es ejecutado durante 1 quantum, luego se realiza un cambio de de contexto y se pasa al siguiente proceso.
@@ -10,9 +10,10 @@ Cuando el CPU tiene un solo núcleo y se necesitan ejecutar varios procesos al m
    4. El scheduler decide a que proceso le toca y devuelve el process id de este.
    5. Se cargan los datos del próximo proceso a ejecutar.
 
-###El Process Control Block (PCB)
+### El Process Control Block (PCB)
 Para implementar el modelo de procesos, el sistema operativo mantiene una tabla de procesos (PT) con una entrada por proceso, cada una de estas entradas es un PCB y contiene información sobre el estado del proceso, el PC, el SP, el estado de los archivos que tiene abiertos, la información de scheduling y cualquier otra información que sea considerada necesaria por el SO para que, si el proceso es interrumpido, cuando vuelva a ser su turno pueda seguir corriendo como si nada hubiese pasado.
-###System calls (syscalls)
+
+### System calls (syscalls)
 La forma más frecuente, para un proceso, de comunicarse con el SO son las sycalls. Los syscalls son rutinas escritas en lenguajes de bajo nivel que permiten hacer uso de los servicios habilitados por el sistema. Por lo general, para hacer un syscall, se pasa el número correspondiente a la syscall que se desea hacer al registro indicado por el sistema operativo (en Linux el registro `rax`). Después se ejecuta una interrupción del tipo **TRAP** que cambia de modo usuario a modo kernel y luego se ejecuta el handler correspondiente. Por último, se vuelve a modo usuario y, si es posible, se retorna el control al proceso con el PC aumentado en uno.
 
 Las syscalls se diferencian de las llamadas a funciones de librería, en que ejecutan código provisto por el kernel en modo kernel cuando las otras se ejecutan con los privilegios del proceso que la llamó .
@@ -45,13 +46,13 @@ Las syscalls pueden ser agrupadas en seis grandes categorias:
    * Porque hubo algún error durante la ejecución.
    * Otro proceso lo obligó a terminar.
 
-####Ready
+#### Ready
 
    Cuando el proceso está listo para ser ejecutado pero no hay recursos disponibles para que esto ocurra.
-####Running
-
+#### Running
+ 
    Cuando el proceso está siendo ejecutado
-####Waiting/Blocked
+#### Waiting/Blocked
 
    El proceso no se puede ejecutar porque esta esperando algún evento externo a éste ocurra. (Por ejemplo esperando una operación de I/O).
 
@@ -65,7 +66,7 @@ Cuando el sistema empieza (en Linux), se lanza un proceso `init` que lee en un a
 
 Para ver como funciona el `fork` en linux, ver [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(Taller-Ptrace)) del taller de Ptrace.
 
-##Parte 2: Comunicación entre procesos
+## Parte 2: Comunicación entre procesos
 Hay dos tipos de procesos: 
 * independientes
 * cooperativos
@@ -78,28 +79,28 @@ Los procesos cooperativos requieren un mecanismo de comunicación de interproces
 * Modularizar un proceso y separar sus funcionalidades
 Hay dos tipos fundamentales de modelos de IPC: **memoria compartida** y **transmisión de mensajes**.
 
-###Memoria compartida
+### Memoria compartida
 Cuando se usa memoria compartida, es necesario establecer la región de memoria que debe ser compartida y para que procesos este área será habilitada. El tipo de información y donde esta información se guarda es definida por los procesos y no por el sistema operativo. Y, además, los mismos procesos son los que se encargan de asegurar que no están escribiendo la misma dirección de memoria simultáneamente.
 
-###Transmisión de mensajes
+### Transmisión de mensajes
 La transmisión de mensajes provee una forma para que dos o mas procesos se comuniquen entre ellos sin la necesidad de compartir memoria. Si dos sistemas _P_ y _Q_
 quieren comunicarse debe existir un link de comunicación entre ambos procesos. Este link puede ser logrado de distintas formas y con distintos métodos.
 
 La transmisión de mensajes es particularmente útil en sistemas distribuidos donde los procesos que necesitan comunicarse pueden estar siendo ejecutados en distintas computadoras conectadas a una red.
 
-####Comunicación directa o indirecta
+#### Comunicación directa o indirecta
 *  **Comunicación Directa Simétrica**: El proceso que quiere enviar el mensaje debe especificar al proceso destinatario y el proceso destinatario debe indicar cuál es el proceso que le debe mandar el mensaje
 *  **Comunicación Directa Asimétrica**: El proceso que quiere enviar el mensaje debe espicificar el destinatario pero el destinatario puede aceptar mensajes de cualquier proceso.
 * **Comunicación indirecta**
   Los mensajes son enviados a un _mailbox_. Un _mailbox_ es un contenedor de mensajes al que ciertos procesos pueden enviar mensajes y del que ciertos procesos puede recibir mensajes._
 
-####Sincronización
+#### Sincronización
 El intercambio de mensajes puede ser sincronizado (bloqueante) o asíncrono(no bloqueante). 
 * **Envío bloqueante**: El proceso que envía es bloqueado hasta que el mensaje halla sido recibido.
 * **Envío no bloqueante**: El proceso envía el mensaje y sigue con su ejecución.
 * **Recepción bloqueante**: El proceso se bloquea hasta que le llegue un mensaje.
 * **Recepción no bloqueante**: El proceso recibe un mensaje válido o no recibe nada pero sigue ejecutándose.
 	
-##Parte 3: Anexo Taller IPC (Inter-Process Comunication)
+## Parte 3: Anexo Taller IPC (Inter-Process Comunication)
 (Ver [Taller IPC](https://github.com/Gian150/talleres-so/wiki/Taller-IPC))
 
