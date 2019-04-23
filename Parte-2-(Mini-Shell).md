@@ -1,11 +1,11 @@
-#Pipes (Ordinary Pipes)
+# Pipes (Ordinary Pipes)
 Un **pipe** es un canal unidireccional de comunicación entre dos procesos, es decir, permiten la comunicación en un solo sentido, uno de los procesos solo puede escribir y el otro solo puede leer lo escrito por el otro. Si ambos procesos deben ser capaces de mandar y recibir datos, se deben usar dos pipes, uno en cada dirección.
 
 Es UNIX, los pipes son creados usando la función ```pipe(int fd[])``` que inicializa y hace posible el acceso al mismo a través de dos files descriptors: ```fd[0]``` es el lado por el que se escribe y ```fd[1]``` el lado por el  que se lee. Al ser tratados como una especie de archivos, los pipes, pueden ser accedidos usando las syscalls ```read()``` y ```write()``` provistas por el sistema.
 
 Por lo general, en UNIX, un proceso padre crea un pipe y luego realiza una llamada a ```fork()``` creando un proceso hijo. Después de esto, dependiendo como es el flujo de datos, el hijo y el padre cierran el extremo del pipe que no van a usar para asegurar que el proceso lector pueda detectar el end-of-file cuando el escritor haya cerrado su extremo del pipe.
 
-#Enunciado
+# Enunciado
 Se pide implementar parte de la funcionalidad de un de shell minimal. El mismo solo soporta comandos
 de dos formas: 
 
@@ -25,10 +25,10 @@ comando.
 -al | wc -l | awk ’{ print $2 }’_ se comporte de la misma manera que lo harı́a en cualquier otro
 shell.
 
-#Solución
+# Solución
 La función ```run()``` se debe encargar de inicializar los pipes, crear los procesos hijos que ejecutarán los comandos pasados por parámetro y hacer que estos procesos ejecuten dichos comandos, además de hacer cada uno cierre los pipes que no va a usar. El código completo de la solución está en el archivo [mini_shell.c](https://github.com/Gian150/talleres-so/blob/master/taller-ipc/ejercicios/mini-shell/mini-shell.c).
 
-##Aclaraciones
+## Aclaraciones
 * Cuando en el código se pone ```FORN(i,n)``` es una forma corta de poner ```for(int i = 0; i < n; i++)```
 * Cuando en el código se pone ```CHCK_FOR_ERROR(cosaRara, string)``` es una forma corta de poner:
   
@@ -39,8 +39,8 @@ La función ```run()``` se debe encargar de inicializar los pipes, crear los pro
    }
 ```
 
-##Código
-###Inicialización de pipes
+## Código
+### Inicialización de pipes
 ```c
 int run(char *program_name[], char **program_argv[], unsigned int count) {
 
@@ -53,7 +53,7 @@ int run(char *program_name[], char **program_argv[], unsigned int count) {
 ```
 Comenzamos declarando e inicializando todos los pipes, creamos un pipe por cada programa pasado por parámetro. ```pipes``` es el array que guarda los file despcriptor de cada uno.
 
-###Creación de los procesos hijos
+### Creación de los procesos hijos
 ```c
 	FORN(i, count) {
 		CHCK_FOR_ERROR((pid = fork()), "creando hijos")
