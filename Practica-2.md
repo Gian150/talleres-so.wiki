@@ -1,14 +1,14 @@
-#Scheduling
+# Scheduling
 El objetivo de la multi-programación es tener procesos ejecutándose constantemente para maximizar el uso de la CPU. Varios procesos son mantenidos en memoria al mismo tiempo, cuando un proceso tiene que esperar, el sistema operativo le otorga el cpu a otro proceso.
 
 La ejecución de un proceso consiste en un ciclo de ejecución de CPU (ráfaga de CPU o CPU-burst) y espera de I/O (ráfaga de I/O o I/O-burst). Eventualmente se llega a la última ráfaga de CPU que termina con un pedido al sistema para terminar la ejecución.
 
-##Políticas clásicas de scheduling
+## Políticas clásicas de scheduling
 Los algoritmos de scheduling pueden ser divididos en dos grandes categorias dependiendo como maneja las interrupciones del clock:
  * Un scheduler **NonPreemptive** elige ejecutar un proceso y lo deja correr hasta que es bloqueado o voluntariamente libera el cpu. No se toma ninguna decisión de scheduling durante la interrupción del clock, salvo que haya en espera un proceso de más prioridad.
  * Un scheduler **Preemptive** deja correr un proceso por una cantidad fija de tiempo, si este no terminó al final del intervalo asignado, el proceso es suspendido y el scheduler elige otro proceso para ejecutar.
 
-###Objetivos de los algoritmos de scheduling
+### Objetivos de los algoritmos de scheduling
 Se busca optimizar:
 * **Fairness** o Justicia: Todos los procesos tienen una cantidad justa de tiempo de uso del CPU.
 * **Balance** o Eficiencia: Tratar que la CPU este ocupada todo el tiempo.
