@@ -1,12 +1,12 @@
-#Comunicación en sistemas cliente-servidor
-##Sockets
+# Comunicación en sistemas cliente-servidor
+## Sockets
 Un **socket** está definido como uno de los extremos de la comunicación entre un par de procesos. Cada socket es identificado por una dirección de IP concatenada al número de un puerto. 
 
 El servidor está constantmente escuchando un puerto especifico (que depende del servicio que se haya implementado: telnet, ftp, http) a la espera de request por parte de cualquier proceso cliente.
 
 Cuando un proceso cliente inicia un request al server, la computadora en la que esta corriendo, asigna un puerto atraves del cuál se comunicará con el servidor. Como todas las conexión deben ser únicas, a cada proceso cliente se le asigna un puerto distinto.
 
-##Implementación básica de un servidor
+## Implementación básica de un servidor
 Acá explico el código del servidor proporicionado por la catedra para realizar la primer parte del taller. El archivo usado es [mt_server.c](https://github.com/Gian150/talleres-so/blob/master/taller-ipc/ejercicios/mini-telnet-1/mt_server.c)
 
 ```cpp
@@ -73,7 +73,7 @@ Una vez recibido el mensaje, el servidor lo compara con el string `END_STRING` d
 ```
 Una vez que el ciclo fue terminado, el server se encarga de cerrar el socket y termina.	
 
-##Enunciado
+## Enunciado
 
 * [Ejercicio 1](https://github.com/Gian150/talleres-so/wiki/Ejercicio-1-(IPC-Parte-1))
 * [Ejercicio 2](https://github.com/Gian150/talleres-so/wiki/Ejercicio-2-(IPC-Parte-1))
