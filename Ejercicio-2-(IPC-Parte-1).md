@@ -1,4 +1,4 @@
-#Enunciado
+# Enunciado
 Modificar el servidor de la parte 1 para que tenga las siguientes caracterı́sticas:
 * Recibe mensajes TCP. Puerto 5555. Longitud máxima 1024.
 * Ejecuta el comando recibido.
@@ -9,7 +9,7 @@ Modificar el cliente de la parte 1 para que se conecte al nuevo servidor y tenga
 * Debe mostrar el output de cada comando ejecutado en el servidor.
 * Envı́a mensajes hasta que alguno es “chau” y termina.
 
-#Solución
+# Solución
 Tanto como para el servidor, como para el cliente solo se muestran las diferencias que tienen con respecto a su versión con mensajes UDP. Para el codigo completo ver los archivos [mt_server2.c](https://github.com/Gian150/talleres-so/blob/master/taller-ipc/ejercicios/mini-telnet-2/mt_server2.c) y [mt_client2.c](https://github.com/Gian150/talleres-so/blob/master/taller-ipc/ejercicios/mini-telnet-2/mt_client2.c)
 
 Lo primero que se debe entender es la diferencia entre los protocolos UDP y TCP.
@@ -79,7 +79,7 @@ Después de esto, se realiza la lógica que se hacia antes sin ninguna otra modi
 }
 ```
 
-##Modificaciones al cliente
+## Modificaciones al cliente
 
 En el cliente, la creación de su file descriptor permanece igual, sin embargo, la conexión se realiza a traves de una ip que es pasada por parametro. Veamos como se resuelve esto:
 
