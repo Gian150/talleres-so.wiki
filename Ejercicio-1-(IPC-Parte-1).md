@@ -1,4 +1,4 @@
-#Enunciado
+# Enunciado
 Se tiene el servidor de mini-telnet provisto por la cátedra con las siguientes caracterı́sticas:
 * Recibe mensajes UDP. Puerto 5555. Longitud máxima 1024.
 * Ejecuta el comando recibido.
@@ -8,7 +8,7 @@ Implementar el cliente de mini-telnet de forma tal que:
 * Debe recibir como parámetro la IP del servidor.
 * Envı́a mensajes hasta que alguno es “chau” y termina
 
-#Solución
+# Solución
 ```cpp
 int main(int argc, char* argv[]) {
     int                 socket_fd;
