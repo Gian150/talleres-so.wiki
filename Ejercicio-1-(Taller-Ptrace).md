@@ -5,7 +5,7 @@ comportamiento mediante la herramienta strace (no es legal decompilar el program
 en C que presente el mismo comportamiento.
 
 # Resolución
-##Strace
+## Strace
 Para ver el comportamiento del ejecutable se usó el comando strace que muestra en pantalla las llamadas a funciones del sistema que realiza el proceso con los parámetros indicados (en este caso, probamos el comportamiento de `hai` cuando se le pasa `ls` como parámetro):
 ```bash
 $ strace -f ./hai ls
@@ -33,9 +33,9 @@ No voy a mostrar el trace aca, es muy largo :grin:, pero creanme que lo que pasa
 
 ***NOTA***: Los pasos 4,5,6 son acciones que se desencadenan de realizar el paso 3, esto significa que al momento de implementar el programa que simule dichos pasos no es necesario implementarlos. A pesar de esto, la solución aquí mostrada si los implementa.
 
-##Código
+## Código
 Veamos el código por partes:
-###Variables globales
+### Variables globales
 ```c
 int counter = 0;
 int status;
@@ -54,7 +54,6 @@ Como se indica en los pasos 2 y 3 del strace, se modifica el comportamiento de l
 
 Entonces declaramos las siguientes dos funciones: 
 * `void increaseCounter(int signum)` que va a ser asignada a `SIGURG` en el proceso hijo
-
    ```c
    void increaseCounter(int signum){
 	counter++;
@@ -64,15 +63,15 @@ Entonces declaramos las siguientes dos funciones:
 * `void waitChild(int signum)` que va a ser asignada a `SIGINT` en el proceso padre
 
    ```c
-void waitChild(int signum){
+    void waitChild(int signum){
 		while(1) {
 			if (wait4(-1, &status,0,0) < 0) { perror("waitpid"); break; }
 			if (WIFEXITED(status) && WEXITSTATUS(status) == 0) break; /* Proceso terminado */
 		}
 
 		tengoQueParar = true;
-}
-```
+    }
+   ```
    Vemos que `waitChild` usa las siguiente funciónes provistas por linux:
    * `pid_t wait4(pid_t pid, int *status, int options,struct rusage *rusage)`: 
       Esta función hace que el padre de un proceso espere a que el hijo con process id `pid` cambie de estado (mande una señal de cualquier tipo, este por entrar a un syscall, termine, etc) y guarda el nuevo estado en la dirección de memoria `status`. Los parámetros `options` y `rusage` los seteamos en 0 porque no los usamos.
