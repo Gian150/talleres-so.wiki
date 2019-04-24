@@ -3,7 +3,7 @@
 En este modelo, todo software que puede ser ejecutado (incluso el mismo SO) es organizado en procesos. Los procesos son instancias de un programa en ejecución, incluyen program counter (PC), registros, variables, archivos abiertos por el proceso y cualquier dato necesario para que el SO pueda ejecutarlo.
 
 Cuando el CPU tiene un solo núcleo y se necesitan ejecutar varios procesos al mismo tiempo, se simula el multitasking haciendo correr de manera consecutiva cada proceso por un intervalo corto de tiempo. Esto es, dado un intervalo de tiempo (quantum), un proceso es ejecutado durante 1 quantum, luego se realiza un cambio de de contexto y se pasa al siguiente proceso.
-###Pasos para el cambio de contexto (context switch)
+### Pasos para el cambio de contexto (context switch)
    1. Se guarda el program counter (PC), registros, stack pointer (SP), recursos en uso y estado del proceso [etc] actual en la tabla de procesos.
    2. Se carga el program counter del vector de interrupciones que fue asignado al scheduler.
    3. Se carga los datos del scheduler (los mismo que en el primer paso).
@@ -35,11 +35,12 @@ Las syscalls pueden ser agrupadas en seis grandes categorias:
 	
 	Permiten que dos o mas procesos y/o dispositivos intercambien información (pasándose mensajes o a través de memoria compartida).
 
-###Estados de un proceso
-####New
+### Estados de un proceso
+#### New
 
    Cuando el proceso es recién creado. En Linux, la única syscall que permite crear un nuevo proceso es `fork`. Esta, crea un clon exacto del proceso que llamó a la syscall.
-####Terminated
+
+#### Terminated
 
    Cuando el proceso terminó de ejecutarse. Esto se puede deber a varios motivos:
    * Porque terminó lo que debía hacer.
