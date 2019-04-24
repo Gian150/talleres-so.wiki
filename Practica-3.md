@@ -2,14 +2,14 @@
 
 Cuando uno o más procesos comparten una porción de memoria, se puede generar lo que se llama **race condition**. Esto se da cuando dos o más procesos intentan modificar la misma porción de memoria simultáneamente y los datos resultantes terminan siendo corruptos o dependendiendo como hayan sido ejecutadas las instrucciones que modifican dicha memoria. Para evitar este problema se debe encontrar alguna forma de sincronizar los procesos.
 
-##Sección crítica
+## Sección crítica
 Una de las formas encontradas para resolver el problema de  _race condition_ es el uso de secciones de código crítica, en estas, el proceso que está realizando modificaciones en variables compartidas bloquea el acceso a otros procesos hasta que termine con su trabajo. La implementación de una sección crítica debe asegurar las siguientes condiciones:
 
 * **Mutual exclusion**: No hay dos procesos que puedan estar ejecutando su sección crítica al mismo tiempo
 * **Progreso**: Si no hay ningún proceso ejecutando una sección crítica y un proceso pide permiso para ejecutar la suya, entonces se le debe garantizar el permiso.
 * **Espera acotada**: Existe una cota o límite sobre el número de veces que otros procesos tienen permitido acceder a la sección crítica desde que el proceso haya hecho un request para entrar su propia sección crítica.
 
-###Mutex
+### Mutex
 Una de las herramientas más básica para implementar una sección crítica es el **mutex**. Un mutex es una estructura que contiene una variable booleana `reg` que indica si el proceso que lo llama tiene permiso o no para acceder a su porción de código crítico y dos funciones `lock()` y `unlock()` que sirven para bloquear y desbloquear el acceso a otros procesos a sus respectivas secciones críticas.
 
 Cuando un proceso necesita entrar en su sección crítica, llama a `lock()`. Esta función chequea si el mutex está habilitado (`reg == 1`). Si es así, el mutex se deshabilita (`reg = 0`) y el proceso procede a ejecutar su sección crítica. Si el mutex estaba deshabilitado, entonces el proceso permanece en busy waiting hasta que el mutex es habilitado.
@@ -53,11 +53,11 @@ Cuando un proceso llama a `wait()` y la variable es positiva, se le permite el a
 El proceso bloqueado permanece en este estado hasta que uno de los procesos que haya estado usando el recurso llame a `signal()` indicando que libera dicho recurso. En este momento, el proceso que más haya estado en espera pasa a estado _ready_ y, cuando el scheduler lo seleccione, se volverá a ejecutar.
 
 
-###Ejercicio de ejemplo
+### Ejercicio de ejemplo
 
 El ejercicio es el cuarto del recuperatorio del primer cuatrimestre del 2016:
 
-####Consigna
+#### Consigna
 AlmuerSo es un nuevo sistema de simulación de feedlots. Un feedlot es un lugar de alimentación intensivo de animales. El sistema estará compuesto por los procesos **Vaca**() (que hay múltiples), un proceso **Feedlot**(_int capacidad_) y un proceso **Reloj**() que maneja tiempos de alimentación.
 
 Las vacas van llegando al feedlot y esperan a que se abra la puerta, ejecutando el feedlot la función ``abretePorfa()``. Al abrirse, y luego de ejecutar la operación ``tragarSaliva()``, irán ingresando de a una y en orden de llegada. Tener en cuenta no pasar de la capacidad del feedlot. Las vacas que quedan afuera, quedarán en el limbo de las vacas salvajes. Luego las vacas ejecutan la operación ``int greenMile()`` que les devuelve (automágicamente) un número de _0_ a _N-1_, que indica a qué lugar del comedero les corresponde ir.
@@ -72,7 +72,7 @@ Las vacas beberán dicha agua (mediante la función de ``beber()``) en cualquier
 
 Al quedar todas listas, el feedlot llamará al equipo de limpieza mediante la función ``limpieza()`` y en unos meses las tendremos en nuestro asado.
 
-###Solución
+### Solución
 La idea es crear un proceso Vaca, un proceso Feedlot y un proceso Reloj de tal manera que, cuando sean ejecutados, se cumpla la secuencia de pasos indicada por el enunciado. 
 
 Es común, en estos ejercicios, declarar varias variables globales a las que tendrán acceso todos los procesos en ejecución y además exagerar en la cantidad de mutexes y semáforos usados debido a la cantidad desmesurada de condiciones que ponen en las consignas.
@@ -131,7 +131,7 @@ Las variables globales usadas son:
 
     > Una vaca va a mandar un signal a este semaforo antes de morir.
 
-####Proceso Vaca
+#### Proceso Vaca
 
 ```c
 Vaca(){
@@ -172,7 +172,7 @@ Vaca(){
 }
 ```
 
-####Proceso Feedlot
+#### Proceso Feedlot
 ```c
 Feedlot(int capacidad){
 	int cant = 0;
@@ -226,7 +226,7 @@ Feedlot(int capacidad){
 	limpieza();
 }
 ```
-####Proceso Reloj
+#### Proceso Reloj
 ```c
 Reloj(){
 	entratron_todas.wait();	// Espero a que todas las vacas entren para que cantidad_vacas esté bien definida.
